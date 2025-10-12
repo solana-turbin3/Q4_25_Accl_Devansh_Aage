@@ -1,0 +1,76 @@
+[2025-10-12T07:01:33.004854479Z INFO  solana_test_validator] agave-validator 2.1.18 (src:6c049b3b; feat:3271415109, client:Agave)
+[2025-10-12T07:01:33.005096096Z INFO  solana_test_validator] Starting validator with: ArgsOs {
+        inner: [
+            "solana-test-validator",
+            "--ledger",
+            ".anchor/test-ledger",
+            "--mint",
+            "BxVounbU4DLXWEGyPvjVWRezorB1mJ48L5p6SBPhPgwt",
+            "--bpf-program",
+            "FircrADQ2wgGuvpm8qneNCfKM7o5zoHTWnDQxngpTQ3J",
+            "/root/projects/turbine/accl/escrow-litesvm/target/deploy/anchor_escrow.so",
+        ],
+    }
+[2025-10-12T07:01:33.005123438Z WARN  solana_perf] CUDA is disabled
+[2025-10-12T07:01:33.005134042Z INFO  solana_perf] AVX detected
+[2025-10-12T07:01:33.005135655Z INFO  solana_perf] AVX2 detected
+[2025-10-12T07:01:33.006775185Z INFO  solana_faucet::faucet] Faucet started. Listening on: 0.0.0.0:9900
+[2025-10-12T07:01:33.006788321Z INFO  solana_faucet::faucet] Faucet account address: AEZCM5YH53YUEADyKmsC9cu6EEkaeZyNBc2XRDKmUfr7
+[2025-10-12T07:01:33.007524597Z INFO  agave_validator::admin_rpc_service] started admin rpc service!
+[2025-10-12T07:01:33.015474863Z INFO  solana_ledger::blockstore] Maximum open file descriptors: 1048576
+[2025-10-12T07:01:33.015494035Z INFO  solana_ledger::blockstore] Opening blockstore at ".anchor/test-ledger/rocksdb"
+[2025-10-12T07:01:33.017520008Z WARN  solana_ledger::blockstore_db] Unable to detect Rocks columns: Error { message: "IO error: No such file or directory: While opening a file for sequentially reading: .anchor/test-ledger/rocksdb/CURRENT: No such file or directory" }
+[2025-10-12T07:01:33.500704426Z INFO  solana_ledger::blockstore] Opening blockstore done; blockstore open took 485ms
+[2025-10-12T07:01:33.507783791Z INFO  solana_metrics::metrics] metrics disabled: environment variable not found
+[2025-10-12T07:01:33.508263039Z INFO  solana_metrics::metrics] datapoint: shred_insert_is_full slot=0i total_time_ms=0i last_index=31i num_repaired=0i num_recovered=0i
+[2025-10-12T07:01:33.752560971Z INFO  solana_accounts_db::hardened_unpack] Extracting ".anchor/test-ledger/genesis.tar.bz2"...
+[2025-10-12T07:01:33.864348251Z INFO  solana_accounts_db::hardened_unpack] unpacked 1 entries total
+[2025-10-12T07:01:33.864430723Z INFO  solana_accounts_db::hardened_unpack] Extracted ".anchor/test-ledger/genesis.tar.bz2" in 111.83576ms
+[2025-10-12T07:01:33.866479418Z WARN  solana_accounts_db::utils] Failed to delete contents of '.anchor/test-ledger/accounts': could not read dir: No such file or directory (os error 2)
+[2025-10-12T07:01:33.868530407Z INFO  solana_core::validator] identity pubkey: g8paTHK39xj58zyANrSNKivq3nYpZNVtJyXUZBpyXfU
+[2025-10-12T07:01:33.868558411Z INFO  solana_core::validator] vote account pubkey: 7QT2kF2wLRMnSjnJvmhC55BRQHbY4YGvZ8S6khmZtjAw
+[2025-10-12T07:01:33.868578823Z WARN  solana_core::validator] authorized voter: 7QT2kF2wLRMnSjnJvmhC55BRQHbY4YGvZ8S6khmZtjAw
+[2025-10-12T07:01:33.869302638Z INFO  solana_core::validator] Initializing sigverify...
+[2025-10-12T07:01:33.869343649Z INFO  solana_core::validator] Initializing sigverify done.
+[2025-10-12T07:01:33.872103650Z INFO  solana_core::validator] genesis hash: HifM4fdzRYtQEtF5TE6YkDcUgEYEobraqmJvN4vAd1DN
+[2025-10-12T07:01:33.872151017Z INFO  solana_core::validator] Cleaning accounts paths..
+[2025-10-12T07:01:33.874106584Z INFO  solana_core::validator] Cleaning accounts paths done. clean_accounts_paths took 1ms
+[2025-10-12T07:01:33.874189113Z INFO  solana_runtime::snapshot_utils] Unable to read bank snapshots directory '.anchor/test-ledger/snapshot': No such file or directory (os error 2)
+[2025-10-12T07:01:33.874211159Z INFO  solana_runtime::snapshot_utils] Unable to read bank snapshots directory '.anchor/test-ledger/snapshot': No such file or directory (os error 2)
+[2025-10-12T07:01:33.874221637Z INFO  solana_runtime::snapshot_utils] Unable to read bank snapshots directory '.anchor/test-ledger/snapshot': No such file or directory (os error 2)
+[2025-10-12T07:01:33.874228542Z INFO  solana_core::validator] Cleaning orphaned account snapshot directories..
+[2025-10-12T07:01:33.874257691Z INFO  solana_runtime::snapshot_utils] Unable to read bank snapshots directory '.anchor/test-ledger/snapshot': No such file or directory (os error 2)
+[2025-10-12T07:01:33.874266254Z INFO  solana_core::validator] Cleaning orphaned account snapshot directories done. clean_orphaned_account_snapshot_dirs took 13us
+[2025-10-12T07:01:33.874304288Z INFO  solana_core::validator] Geyser plugin: accounts_update_notifier: false, transaction_notifier: false, entry_notifier: false
+[2025-10-12T07:01:33.874321690Z INFO  solana_core::system_monitor_service] Starting SystemMonitorService
+[2025-10-12T07:01:33.874596248Z INFO  solana_core::validator] loading ledger from ".anchor/test-ledger"...
+[2025-10-12T07:01:33.874631878Z INFO  solana_ledger::blockstore] Maximum open file descriptors: 1048576
+[2025-10-12T07:01:33.874639090Z INFO  solana_ledger::blockstore] Opening blockstore at ".anchor/test-ledger/rocksdb"
+[2025-10-12T07:01:34.139127247Z INFO  solana_ledger::blockstore] Opening blockstore done; blockstore open took 264ms
+[2025-10-12T07:01:34.139823718Z INFO  solana_rpc::transaction_status_service] TransactionStatusService has started
+[2025-10-12T07:01:34.141178200Z WARN  solana_ledger::bank_forks_utils] No snapshot package found in directory: .anchor/test-ledger; will load from genesis
+[2025-10-12T07:01:34.141268743Z INFO  solana_ledger::bank_forks_utils] Processing ledger from genesis
+[2025-10-12T07:01:34.160204578Z INFO  solana_accounts_db::accounts_db] Background account hasher has started
+[2025-10-12T07:01:34.160636550Z INFO  solana_accounts_db::read_only_accounts_cache] AccountsReadCacheEvictor has started
+[2025-10-12T07:01:34.203667838Z INFO  solana_metrics::metrics] datapoint: bank-timestamp get_timestamp_estimate_us=2i
+[2025-10-12T07:01:34.203756614Z INFO  solana_metrics::metrics] datapoint: bank-timestamp-correction slot=0i from_genesis=1760252493i corrected=0i ancestor_timestamp=0i
+[2025-10-12T07:01:34.203721862Z INFO  solana_ledger::blockstore_processor] Processing ledger for slot 0...
+[2025-10-12T07:01:34.210168924Z INFO  solana_metrics::metrics] datapoint: collect_rent_eagerly accounts=1i partitions=1i total_time_us=332i hold_range_us=77i load_us=43i collect_us=3i hash_us=0i store_us=0i
+[2025-10-12T07:01:34.210578061Z INFO  solana_accounts_db::accounts_db] skipped rewrite hashes 0 0
+[2025-10-12T07:01:34.211207301Z INFO  solana_metrics::metrics] datapoint: bank-hash_internal_state slot=0i total_us=788i accounts_delta_hash_us=781i
+[2025-10-12T07:01:34.211188429Z INFO  solana_runtime::bank] bank frozen: 0 hash: 7ULBLLdsRoRvoXHRY4AWb8ECRsDQjbrVmgq4zzQG8uDu accounts_delta: 765dtJfVD6RhUiikLUcD64zW8uwqADcqCycPjS18a8FV signature_count: 0 last_blockhash: HifM4fdzRYtQEtF5TE6YkDcUgEYEobraqmJvN4vAd1DN capitalization: 503000510398825775, stats: BankHashStats { num_updated_accounts: 253, num_removed_accounts: 0, num_lamports_stored: 503000510441532335, total_data_len: 1331146, num_executable_accounts: 21 }
+[2025-10-12T07:01:34.211524396Z INFO  solana_metrics::metrics] datapoint: slot_repeated_writes same_account_writes=1i same_account_writes_size=6008i unique_account_writes_size=1325138i size=1325138i
+[2025-10-12T07:01:34.211540239Z INFO  solana_metrics::metrics] datapoint: accounts_cache_size num_roots=0i num_slots=1i total_unique_writes_size=1325138i total_size=1325138i
+[2025-10-12T07:01:34.293541935Z INFO  solana_core::validator] shred version: 62951, hard forks: HardForks { hard_forks: [] }
+[2025-10-12T07:01:34.293655011Z INFO  solana_core::validator] Skipping the blockstore check for shreds with incorrect version
+[2025-10-12T07:01:34.293668831Z INFO  solana_core::validator] ContactInfo { pubkey: g8paTHK39xj58zyANrSNKivq3nYpZNVtJyXUZBpyXfU, wallclock: 1760252494293, outset: 1760252493866412, shred_version: 62951, version: 2.1.18 (src:6c049b3b; feat:3271415109, client:Agave), addrs: [127.0.0.1], sockets: [SocketEntry { key: 0, index: 0, offset: 1024 }, SocketEntry { key: 10, index: 0, offset: 1 }, SocketEntry { key: 11, index: 0, offset: 1 }, SocketEntry { key: 5, index: 0, offset: 1 }, SocketEntry { key: 6, index: 0, offset: 1 }, SocketEntry { key: 9, index: 0, offset: 1 }, SocketEntry { key: 8, index: 0, offset: 4 }, SocketEntry { key: 7, index: 0, offset: 1 }, SocketEntry { key: 4, index: 0, offset: 1 }, SocketEntry { key: 1, index: 0, offset: 1 }, SocketEntry { key: 2, index: 0, offset: 7863 }, SocketEntry { key: 3, index: 0, offset: 1 }], extensions: [], cache: [127.0.0.1:1024, 127.0.0.1:1036, 127.0.0.1:8899, 127.0.0.1:8900, 127.0.0.1:1035, 127.0.0.1:1027, 127.0.0.1:1028, 127.0.0.1:1034, 127.0.0.1:1033, 127.0.0.1:1029, 127.0.0.1:1025, 127.0.0.1:1026, 0.0.0.0:0] }
+[2025-10-12T07:01:34.293802911Z INFO  solana_core::validator] local gossip address: 0.0.0.0:1024
+[2025-10-12T07:01:34.293809117Z INFO  solana_core::validator] local broadcast address: 0.0.0.0:1037
+[2025-10-12T07:01:34.293813537Z INFO  solana_core::validator] local repair address: 0.0.0.0:1031
+[2025-10-12T07:01:34.293817076Z INFO  solana_core::validator] local retransmit address: 0.0.0.0:1030
+[2025-10-12T07:01:34.294847685Z INFO  solana_core::validator] Using: block-verification-method: unified-scheduler, block-production-method: central-scheduler
+[2025-10-12T07:01:34.294890138Z INFO  solana_core::snapshot_packager_service] SnapshotPackagerService has started
+[2025-10-12T07:01:34.295034480Z INFO  solana_core::accounts_hash_verifier] AccountsHashVerifier has started
+[2025-10-12T07:01:34.295029353Z INFO  solana_runtime::bank_forks] Installed new scheduler_pool into bank_forks: SchedulerPool { scheduler_inners: Mutex { data: [], poisoned: false, .. }, trashed_scheduler_inners: Mutex { data: [], poisoned: false, .. }, timeout_listeners: Mutex { data: [], poisoned: false, .. }, handler_count: 1, handler_context: HandlerContext { log_messages_bytes_limit: None, transaction_status_sender: Some(TransactionStatusSender { sender: Sender { .. } }), replay_vote_sender: Some(Sender { .. }), prioritization_fee_cache: PrioritizationFeeCache { cache: RwLock { data: {}, poisoned: false, .. }, service_thread: Some(JoinHandle { .. }), sender: Sender { .. }, metrics: PrioritizationFeeCacheMetrics { successful_transaction_update_count: 0, purged_duplicated_bank_count: 0, total_update_elapsed_us: 0, total_cache_lock_elapsed_us: 0, total_entry_update_elapsed_us: 0, total_block_finalize_elapsed_us: 0 } } }, weak_self: (Weak), next_scheduler_id: 0, max_usage_queue_count: 262144, _phantom: PhantomData<solana_unified_scheduler_pool::DefaultTaskHandler> }
+[2025-10-12T07:01:34.295371010Z INFO  solana_runtime::accounts_background_service] AccountsBackgroundService has started
+[2025-10-12T07:01:34.295780482Z INFO  solana_core::sample_performance_service] SamplePerformanceService has started
