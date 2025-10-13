@@ -14,7 +14,7 @@ use spl_transfer_hook_interface::instruction::{
     ExecuteInstruction, InitializeExtraAccountMetaListInstruction,
 };
 
-declare_id!("DhzyDgCmmQzVC4vEcj2zRGUyN8Mt5JynfdGLKkBcRGaX");
+declare_id!("BrbjnoTMvV7y2KLRCF61D5jNUvDc4Aknz8N7K8QpwpY");
 
 #[program]
 pub mod whitelist_transfer_hook {

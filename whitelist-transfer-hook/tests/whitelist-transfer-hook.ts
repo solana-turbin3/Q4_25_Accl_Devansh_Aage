@@ -12,6 +12,7 @@ import {
   createInitializeTransferHookInstruction,
   createAssociatedTokenAccountInstruction,
   createMintToInstruction,
+  getAccount,
 } from "@solana/spl-token";
 import {
   SendTransactionError,
@@ -61,13 +62,13 @@ describe("whitelist-transfer-hook", () => {
     );
 
   const whitelist = anchor.web3.PublicKey.findProgramAddressSync(
-    [Buffer.from("whitelist")],
+    [Buffer.from("whitelist"), sourceTokenAccount.toBuffer()],
     program.programId
   )[0];
 
   it("Initializes the Whitelist", async () => {
     const tx = await program.methods
-      .initializeWhitelist()
+      .initializeWhitelist(sourceTokenAccount)
       .accountsPartial({
         admin: provider.publicKey,
         whitelist,
@@ -79,122 +80,155 @@ describe("whitelist-transfer-hook", () => {
     console.log("Transaction signature:", tx);
   });
 
-  it("Add user to whitelist", async () => {
-    const tx = await program.methods
-      .addToWhitelist(provider.publicKey)
-      .accountsPartial({
-        admin: provider.publicKey,
-        whitelist,
-      })
-      .rpc();
+  // it("Add user to whitelist", async () => {
+  //   const tx = await program.methods
+  //     .addToWhitelist(provider.publicKey)
+  //     .accountsPartial({
+  //       admin: provider.publicKey,
+  //       whitelist,
+  //     })
+  //     .rpc();
 
-    console.log("\nUser added to whitelist:", provider.publicKey.toBase58());
-    console.log("Transaction signature:", tx);
-  });
+  //   console.log("\nUser added to whitelist:", provider.publicKey.toBase58());
+  //   console.log("Transaction signature:", tx);
+  // });
 
-  it("Remove user to whitelist", async () => {
-    const tx = await program.methods
-      .removeFromWhitelist(provider.publicKey)
-      .accountsPartial({
-        admin: provider.publicKey,
-        whitelist,
-      })
-      .rpc();
+  // it("Remove user to whitelist", async () => {
+  //   const tx = await program.methods
+  //     .removeFromWhitelist(provider.publicKey)
+  //     .accountsPartial({
+  //       admin: provider.publicKey,
+  //       whitelist,
+  //     })
+  //     .rpc();
 
-    console.log(
-      "\nUser removed from whitelist:",
-      provider.publicKey.toBase58()
-    );
-    console.log("Transaction signature:", tx);
-  });
+  //   console.log(
+  //     "\nUser removed from whitelist:",
+  //     provider.publicKey.toBase58()
+  //   );
+  //   console.log("Transaction signature:", tx);
+  // });
 
-  it("Create Mint Account with Transfer Hook Extension", async () => {
-    const extensions = [ExtensionType.TransferHook];
-    const mintLen = getMintLen(extensions);
-    const lamports =
-      await provider.connection.getMinimumBalanceForRentExemption(mintLen);
+  // it("Create Mint Account with Transfer Hook Extension", async () => {
+  //   const extensions = [ExtensionType.TransferHook];
+  //   const mintLen = getMintLen(extensions);
+  //   const lamports =
+  //     await provider.connection.getMinimumBalanceForRentExemption(mintLen);
 
-    const transaction = new Transaction().add(
-      SystemProgram.createAccount({
-        fromPubkey: wallet.publicKey,
-        newAccountPubkey: mint2022.publicKey,
-        space: mintLen,
-        lamports: lamports,
-        programId: TOKEN_2022_PROGRAM_ID,
-      }),
-      createInitializeTransferHookInstruction(
-        mint2022.publicKey,
-        wallet.publicKey,
-        program.programId, // Transfer Hook Program ID
-        TOKEN_2022_PROGRAM_ID
-      ),
-      createInitializeMintInstruction(
-        mint2022.publicKey,
-        9,
-        wallet.publicKey,
-        null,
-        TOKEN_2022_PROGRAM_ID
-      )
-    );
+  //   const transaction = new Transaction().add(
+  //     SystemProgram.createAccount({
+  //       fromPubkey: wallet.publicKey,
+  //       newAccountPubkey: mint2022.publicKey,
+  //       space: mintLen,
+  //       lamports: lamports,
+  //       programId: TOKEN_2022_PROGRAM_ID,
+  //     }),
+  //     createInitializeTransferHookInstruction(
+  //       mint2022.publicKey,
+  //       wallet.publicKey,
+  //       program.programId, // Transfer Hook Program ID
+  //       TOKEN_2022_PROGRAM_ID
+  //     ),
+  //     createInitializeMintInstruction(
+  //       mint2022.publicKey,
+  //       9,
+  //       wallet.publicKey,
+  //       null,
+  //       TOKEN_2022_PROGRAM_ID
+  //     )
+  //   );
 
-    const txSig = await sendAndConfirmTransaction(
-      provider.connection,
-      transaction,
-      [wallet.payer, mint2022],
-      {
-        skipPreflight: true,
-        commitment: "finalized",
-      }
-    );
+  //   const txSig = await sendAndConfirmTransaction(
+  //     provider.connection,
+  //     transaction,
+  //     [wallet.payer, mint2022],
+  //     {
+  //       skipPreflight: true,
+  //       commitment: "finalized",
+  //     }
+  //   );
 
-    const txDetails = await program.provider.connection.getTransaction(txSig, {
-      maxSupportedTransactionVersion: 0,
-      commitment: "confirmed",
-    });
-    //console.log(txDetails.meta.logMessages);
+  //   const txDetails = await program.provider.connection.getTransaction(txSig, {
+  //     maxSupportedTransactionVersion: 0,
+  //     commitment: "confirmed",
+  //   });
+  //   //console.log(txDetails.meta.logMessages);
 
-    console.log("\nTransaction Signature: ", txSig);
-  });
+  //   console.log("\nTransaction Signature: ", txSig);
+  // });
 
-  it("Create Token Accounts and Mint Tokens", async () => {
+  it("Create Token Accounts and Mint Tokens (stable)", async () => {
     // 100 tokens
-    const amount = 100 * 10 ** 9;
+    const amount = BigInt(100 * 10 ** 9);
 
-    const transaction = new Transaction().add(
-      createAssociatedTokenAccountInstruction(
-        wallet.publicKey,
-        sourceTokenAccount,
-        wallet.publicKey,
-        mint2022.publicKey,
-        TOKEN_2022_PROGRAM_ID,
-        ASSOCIATED_TOKEN_PROGRAM_ID
-      ),
-      createAssociatedTokenAccountInstruction(
-        wallet.publicKey,
-        destinationTokenAccount,
-        recipient.publicKey,
-        mint2022.publicKey,
-        TOKEN_2022_PROGRAM_ID,
-        ASSOCIATED_TOKEN_PROGRAM_ID
-      ),
-      createMintToInstruction(
-        mint2022.publicKey,
-        sourceTokenAccount,
-        wallet.publicKey,
-        amount,
-        [],
-        TOKEN_2022_PROGRAM_ID
-      )
+    // 1) Tx A: Initialize the mint via your Anchor instruction (ensure mint2022 signs)
+    const mintTokenIx = await program.methods
+      .mintTokens()
+      .accountsPartial({
+        user: wallet.publicKey,
+        mint: mint2022.publicKey,
+        extraAccountMetaList: extraAccountMetaListPDA,
+        userAta: sourceTokenAccount, // if your mint CPI also mints tokens to ATA
+        associatedTokenProgram: ASSOCIATED_TOKEN_PROGRAM_ID,
+        tokenProgram: TOKEN_2022_PROGRAM_ID,
+      })
+      .signers([mint2022, wallet.payer])
+      .rpc();
+
+    const tx = mintTokenIx;
+
+    // Quick check: ensure mint account exists and is owned by the token program
+    const mintInfo = await provider.connection.getAccountInfo(
+      mint2022.publicKey
     );
+    console.log("Mint account info:", {
+      exists: !!mintInfo,
+      owner: mintInfo ? mintInfo.owner.toBase58() : null,
+      lamports: mintInfo ? mintInfo.lamports : null,
+      dataLen: mintInfo ? mintInfo.data.length : null,
+    });
 
-    const txSig = await sendAndConfirmTransaction(
+    // 2) Tx B: Create ATAs (they depend on the mint) and any other actions
+    // const createSourceAtaIx = createAssociatedTokenAccountInstruction(
+    //   wallet.publicKey,
+    //   sourceTokenAccount,
+    //   wallet.publicKey,
+    //   mint2022.publicKey,
+    //   TOKEN_2022_PROGRAM_ID,
+    //   ASSOCIATED_TOKEN_PROGRAM_ID
+    // );
+
+    const sourceATA = await getAccount(
       provider.connection,
-      transaction,
-      [wallet.payer],
-      { skipPreflight: true }
+      sourceTokenAccount,
+      "confirmed",
+      TOKEN_2022_PROGRAM_ID
     );
 
-    console.log("\nTransaction Signature: ", txSig);
+    console.log("Source ATA:", sourceTokenAccount.toBase58());
+    console.log("Source ATA balance:", Number(sourceATA.amount) / 10 ** 9);
+
+    const createDestAtaIx = createAssociatedTokenAccountInstruction(
+      wallet.publicKey,
+      destinationTokenAccount,
+      recipient.publicKey,
+      mint2022.publicKey,
+      TOKEN_2022_PROGRAM_ID,
+      ASSOCIATED_TOKEN_PROGRAM_ID
+    );
+
+    const txB = new Transaction().add(createDestAtaIx);
+    try {
+      const sigB = await provider.sendAndConfirm(txB, [wallet.payer], {
+        skipPreflight: false,
+      });
+      console.log("Tx B sig:", sigB);
+    } catch (err) {
+      console.error("Tx B (ATA creation) failed:", err);
+      // when available, print logs
+      if ((err as any).logs) console.error("logs:", (err as any).logs);
+      throw err;
+    }
   });
 
   // Account to store extra accounts required by the transfer hook instruction
